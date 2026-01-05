@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Website Performance Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .calculator {
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Performance Calculator</h2>
+
+    <label>Page Load Time (seconds)</label>
+    <input type="number" id="loadTime" step="0.1">
+
+    <label>Page Size (MB)</label>
+    <input type="number" id="pageSize" step="0.1">
+
+    <label>Number of Requests</label>
+    <input type="number" id="requests">
+
+    <button onclick="calculatePerformance()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    function calculatePerformance() {
+        let loadTime = parseFloat(document.getElementById("loadTime").value);
+        let pageSize = parseFloat(document.getElementById("pageSize").value);
+        let requests = parseInt(document.getElementById("requests").value);
+
+        if (isNaN(loadTime) || isNaN(pageSize) || isNaN(requests)) {
+            document.getElementById("result").innerText = "Please enter all values.";
+            return;
+        }
+
+        // Simple scoring formula
+        let score = 100;
+        score -= loadTime * 10;
+        score -= pageSize * 5;
+        score -= requests * 0.5;
+
+        if (score < 0) score = 0;
+        score = Math.round(score);
+
+        let rating = "Excellent";
+        if (score < 80) rating = "Good";
+        if (score < 60) rating = "Average";
+        if (score < 40) rating = "Poor";
+
+        document.getElementById("result").innerText =
+            `Score: ${score}/100 (${rating})`;
+    }
+</script>
+
+</body>
+</html>
